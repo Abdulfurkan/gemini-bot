@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Image Generator Bot - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>✨ Gemini Image Generator Bot</h1>
+        <p class="subtitle">Automate multi-angle image generation</p>
+      </header>
+
+      <!-- Image Selection -->
+      <section class="section">
+        <h2>📁 Select Images</h2>
+        <div class="button-group">
+          <button id="selectFolderBtn" class="btn btn-secondary">
+            <span>📂</span> Choose Folder
+          </button>
+          <button id="selectImagesBtn" class="btn btn-secondary">
+            <span>🖼️</span> Choose Images
+          </button>
+        </div>
+        <input
+          type="file"
+          id="folderInput"
+          webkitdirectory
+          multiple
+          style="display: none"
+        />
+        <input
+          type="file"
+          id="filesInput"
+          accept="image/*"
+          multiple
+          style="display: none"
+        />
+        <div id="imageCount" class="info-text">No images selected</div>
+      </section>
+
+      <!-- Prompts -->
+      <section class="section">
+        <h2>✏️ All Prompt Angles</h2>
+        <div class="prompts-container" id="promptsContainer">
+          <div class="prompt-group">
+            <label for="prompt1">Prompt :</label>
+            <textarea
+              id="prompt1"
+              class="prompt-input"
+              placeholder="e.g., Ultra-realistic front view..."
+            >
+Ultra-realistic luxury jewelry photography of this ring, captured from a precise top-down flat lay angle, ring perfectly centered and aligned, ring placed on soft ivory satin fabric with smooth flowing folds and gently rolled curves, editorial fashion background, creamy off-white satin texture, soft side lighting creating elegant shadows, premium studio setup, shallow depth of field, high-end Etsy product photography, minimal clean composition, ultra-sharp metal reflections, realistic gemstone sparkle, consistent background, no props, no text, no hands, 8k quality,</textarea
+            >
+          </div>
+          <div class="prompt-group">
+            <label for="prompt2">Prompt :</label>
+            <textarea
+              id="prompt2"
+              class="prompt-input"
+              placeholder="e.g., Side view with dramatic lighting..."
+            >
+Ultra-realistic luxury jewelry photography of this ring, captured from a clean right side profile angle, emphasizing band thickness and setting height, ring placed on soft ivory satin fabric with smooth flowing folds and gently rolled curves, editorial fashion background, creamy off-white satin texture, soft side lighting creating elegant shadows, premium studio setup, shallow depth of field, high-end Etsy product photography, minimal clean composition, ultra-sharp metal reflections, realistic gemstone sparkle, consistent background, no props, no text, no hands, 8k quality,</textarea
+            >
+          </div>
+          <div class="prompt-group">
+            <label for="prompt3">Prompt :</label>
+            <textarea
+              id="prompt3"
+              class="prompt-input"
+              placeholder="e.g., Top-down perspective..."
+            >
+Ultra-realistic luxury jewelry photography of this ring, captured from a low-angle hero perspective slightly below the ring level, creating a premium dramatic look, ring placed on soft ivory satin fabric with smooth flowing folds and gently rolled curves, editorial fashion background, creamy off-white satin texture, soft side lighting creating elegant shadows, premium studio setup, shallow depth of field, high-end Etsy product photography, minimal clean composition, ultra-sharp metal reflections, realistic gemstone sparkle, consistent background, no props, no text, no hands, 8k quality,</textarea
+            >
+          </div>
+          <div class="prompt-group">
+            <label for="prompt4">Prompt :</label>
+            <textarea
+              id="prompt4"
+              class="prompt-input"
+              placeholder="e.g., Close-up detail shot..."
+            >
+Ultra-realistic luxury jewelry photography of this ring, captured from a straight back view angle showcasing the rear of the band and setting, ring placed on soft ivory satin fabric with smooth flowing folds and gently rolled curves, editorial fashion background, creamy off-white satin texture, soft side lighting creating elegant shadows, premium studio setup, shallow depth of field, high-end Etsy product photography, minimal clean composition, ultra-sharp metal reflections, realistic gemstone sparkle, consistent background, no props, no text, no hands, 8k quality,</textarea
+            >
+          </div>
+          <div class="prompt-group">
+            <label for="prompt5">Prompt :</label>
+            <textarea
+              id="prompt5"
+              class="prompt-input"
+              placeholder="e.g., 45-degree angle showcase..."
+            >
+Ultra-realistic luxury jewellery photography of this ring worn on a female model's hand, elegant natural hand pose, realistic skin texture, ring in sharp focus, hand resting on soft ivory satin fabric with smooth flowing folds and gently rolled curves</textarea
+            >
+          </div>
+        </div>
+        <div class="button-group" style="margin-top: 12px">
+          <button id="addPromptBtn" class="btn btn-secondary">
+            ➕ Add Prompt
+          </button>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="section">
+        <button id="startBtn" class="btn btn-primary" disabled>
+          <span>🚀</span> Start Generation
+        </button>
+        <button id="stopBtn" class="btn btn-danger" style="display: none">
+          <span>⏹️</span> Stop
+        </button>
+      </section>
+
+      <!-- Progress Console -->
+      <section class="section">
+        <h2>📊 Progress Console</h2>
+        <div id="console" class="console"></div>
+      </section>
+
+      <!-- Status -->
+      <div id="status" class="status"></div>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
